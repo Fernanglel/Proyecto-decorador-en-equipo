@@ -1,0 +1,147 @@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Factura SAT</title>
+
+<style>
+body { font-family: Arial; background:#f5f5f5; }
+
+.container {
+    width: 700px; 
+    height: 680px;   
+    margin: auto;
+    background: white;
+    padding: 20px;
+    font-size: 12px; 
+}
+
+
+.header {
+    display: flex;
+    justify-content: space-between;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table, th, td {
+    border: 1px solid black;
+    font-size: 12px;
+}
+
+th { background: #eee; }
+
+.total {
+    text-align: right;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+/* DECORADORES */
+.decoradores {
+
+    height: 280;
+    padding: 15px;
+    background: #f8f8f8;
+    border-radius: 10px;
+}
+
+.decoradores label {
+    display: inline-block;
+    margin: 5px 10px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background:#7a1f2b;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+    <div>
+        <b>RFC Emisor:</b> <span id="rfcEmisor"></span><br>
+        <b>Nombre:</b> <span id="nombreEmisor"></span>
+    </div>
+
+    <div>
+        <b>Folio:</b> <span id="folio"></span><br>
+        <b>Clave:</b> <span id="clave"></span><br>
+        <b>Fecha:</b> <span id="fecha"></span>
+    </div>
+</div>
+
+<hr>
+
+<div>
+    <b>RFC Receptor:</b> <span id="rfcReceptor"></span><br>
+    <b>Nombre:</b> <span id="nombreReceptor"></span><br>
+    <b>Uso CFDI:</b> G03
+</div>
+
+<h3>Conceptos</h3>
+
+<table>
+<tr>
+    <th>Clave</th>
+    <th>Descripción</th>
+    <th>Cantidad</th>
+    <th>Precio</th>
+    <th>Importe</th>
+</tr>
+
+<tr>
+    <td>10101504</td>
+    <td id="descripcion"></td>
+    <td id="cantidad"></td>
+    <td id="precio"></td>
+    <td id="importe"></td>
+</tr>
+</table>
+
+<!-- TOTALES -->
+<div class="total">
+    Subtotal: <span id="subtotal"></span><br>
+    IVA (16%): <span id="iva"></span><br>
+    <b>Total: <span id="total"></span></b>
+</div>
+
+<!-- DECORADORES -->
+ <h2>Factura Generada</h2>
+
+    <pre id="datosFactura"></pre>
+
+    <h3>Selecciona formatos de descarga:</h3>
+    <label><input type="checkbox" value="pdf"> PDF</label>
+    <label><input type="checkbox" value="xml"> XML</label>
+    <label><input type="checkbox" value="json"> JSON</label>
+    <label><input type="checkbox" value="txt"> TXT</label>
+    <label><input type="checkbox" value="qr"> QR</label>
+    <label><input type="checkbox" value="email"> Email</label>
+
+    <br><br>
+    <button onclick="generarDecoradores()">Generar y Descargar</button>
+    <p id="resultadoDecorador"></p>
+    
+
+</div>
+<script src="https://raw.githack.com/eKoopmans/html2pdf/master/dist/html2pdf.bundle.js"></script>
+<script src="44 Factura.js"></script>
+
+</body>
+</html>
